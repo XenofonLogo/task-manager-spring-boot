@@ -2,6 +2,8 @@
 
 This file explains the project like you are completely new to backend development.
 
+GitHub repository: https://github.com/XenofonLogo/task-manager-spring-boot
+
 ## What is this project?
 
 Think of this as a small app that keeps a to-do list, but on a server.
@@ -43,6 +45,7 @@ The project uses a layered structure to keep code clean:
 - service: business rules and app logic
 - repository: database access
 - model: Java classes that represent data
+- dto: API request/response classes (what clients send/receive)
 
 ### Why layers?
 
@@ -55,10 +58,10 @@ Layers make code easier to understand, test, and maintain.
 Example: create a task
 
 1. You send POST /tasks with JSON body
-2. Controller receives it
+2. Controller receives DTO input (`TaskRequest`)
 3. Service applies rules (for example default status TODO if missing)
 4. Repository saves it in DB
-5. Controller returns created task as JSON with 201 status
+5. Controller returns DTO output (`TaskResponse`) as JSON with 201 status
 
 ## Important business rules
 
@@ -149,7 +152,6 @@ If you read in this order, everything will make more sense.
 
 When you feel ready, you can add:
 
-- DTOs (separate API payloads from entities)
 - pagination and sorting for GET /tasks
 - filtering by status
 - authentication and authorization

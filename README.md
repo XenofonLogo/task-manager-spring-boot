@@ -2,12 +2,15 @@
 
 A clean, portfolio-ready backend project built with Java 17 and Spring Boot 4.
 
+GitHub repository: https://github.com/XenofonLogo/task-manager-spring-boot
+
 This API manages tasks using a layered architecture (Controller, Service, Repository, Model), includes validation and centralized error handling, and runs with an H2 in-memory database for fast local development.
 
 ## Highlights
 
 - Java 17 + Spring Boot 4 + Maven
 - RESTful CRUD endpoints for tasks
+- DTO-based API contracts (`TaskRequest`, `TaskResponse`)
 - Business rules implemented cleanly:
   - title is required and must not be blank
   - status defaults to TODO when not provided
@@ -32,6 +35,7 @@ src/main/java/com/example/taskmanager
 - service: business logic and transactions
 - repository: data access with JPA
 - model: entity and enum definitions
+- dto: request/response objects used by the API
 - TaskManagerApplication: application entry point
 
 ## Quick Start
@@ -84,6 +88,10 @@ Create task:
   "status": "IN_PROGRESS"
 }
 ```
+
+Notes:
+- `id` and `createdAt` are response fields (read-only)
+- request body uses DTO validation (`title` must not be blank)
 
 Create task without status (defaults to TODO):
 
